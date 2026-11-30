@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk - Gestion de pépinière</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-seedling"></i>
+                <h2>FloraDesk</h2>
+            </div>
+
+            <nav>
+                <p class="nav-title">MENU PRINCIPAL</p>
+
+                <a href="#" class="nav-link active">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <a href="#inventory" class="nav-link">
+                    <i class="fa-solid fa-leaf"></i>
+                    Inventaire
+                </a>
+
+                <a href="#weather" class="nav-link">
+                    <i class="fa-solid fa-cloud-sun"></i>
+                    Météo
+                </a>
+
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Statistiques
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <i class="fa-solid fa-circle-user"></i>
+                <div>
+                    <h4>Administrateur</h4>
+                    <p>Gestionnaire</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Bienvenue sur votre espace de gestion FloraDesk.</p>
+                </div>
+
+                <div class="header-actions">
+                    <button class="notification" aria-label="Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+                    <div class="avatar">A</div>
+                </div>
+            </header>
+
+            <!-- Statistics -->
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <p>Références</p>
+                    <h2 id="totalReferences">0</h2>
+                    <span>Plantes enregistrées</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+                    <p>Quantité totale</p>
+                    <h2 id="totalQuantity">0</h2>
+                    <span>Plantes en stock</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <p>Valeur du stock</p>
+                    <h2 id="totalValue">0 DH</h2>
+                    <span>Valeur financière</span>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <p>Stock critique</p>
+                    <h2 id="criticalStock">0</h2>
+                    <span>Plantes à réapprovisionner</span>
+                </article>
+
+            </section>
+
+            <!-- Weather -->
+            <section class="weather-section" id="weather">
+                <div class="section-heading">
+                    <div>
+                        <h2>Météo</h2>
+                        <p>Conditions climatiques de votre pépinière</p>
+                    </div>
+                </div>
+
+                <div class="weather-card">
+                    <div class="weather-info">
+                        <div>
+                            <h3 id="weatherCity">Safi, Maroc</h3>
+                            <p id="weatherDescription">Chargement de la météo...</p>
+                        </div>
+                        <i class="fa-solid fa-cloud-sun weather-icon"></i>
+                    </div>
+
+                    <div class="temperature">
+                        <h2 id="temperature">--°C</h2>
+                    </div>
+
+                    <div class="weather-details">
+                        <span><i class="fa-solid fa-droplet"></i> Humidité : <strong id="humidity">--%</strong></span>
+                        <span><i class="fa-solid fa-wind"></i> Vent : <strong id="wind">-- km/h</strong></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inventory -->
+            <section class="inventory-section" id="inventory">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Inventaire des plantes</h2>
+                        <p>Consultez et gérez vos plantes.</p>
+                    </div>
+
+                    <button class="btn-primary" id="addPlantBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        Ajouter une plante
+                    </button>
+                </div>
+
+                <!-- Search and filters -->
+                <div class="filters">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Rechercher une plante..."
+                        >
+                    </div>
+
+                    <select id="categoryFilter">
+                        <option value="">Toutes les catégories</option>
+                        <option value="Ornementale">Ornementale</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Fruitier">Fruitier</option>
+                    </select>
+
+                    <select id="sortSelect">
+                        <option value="">Trier par</option>
+                        <option value="name-asc">Nom A → Z</option>
+                        <option value="name-desc">Nom Z → A</option>
+                        <option value="price-asc">Prix croissant</option>
+                        <option value="price-desc">Prix décroissant</option>
+                    </select>
+
+                </div>
+
+                <!-- Inventory table -->
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Plante</th>
+                                <th>Catégorie</th>
+                                <th>Prix</th>
+                                <th>Quantité</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="plantsTableBody">
+                            <!-- Les plantes seront ajoutées avec JavaScript -->
+                        </tbody>
+                    </table>
+
+                    <p id="emptyMessage" class="empty-message">
+                        Aucune plante disponible.
+                    </p>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>
