@@ -1,0 +1,25 @@
+{
+  "name": "projet-soutenance",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "api": "npx json-server FloraDesk/data/plants.json --port 3000"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Karim-kouram/Projet-soutenance.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Karim-kouram/Projet-soutenance/issues"
+  },
+  "homepage": "https://github.com/Karim-kouram/Projet-soutenance#readme",
+  "devDependencies": {
+    "json-server": "^0.17.4"
+  }
+}
