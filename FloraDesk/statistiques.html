@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk - Statistiques</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/statistics.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Menu mobile -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <button class="close-sidebar" id="closeSidebar" aria-label="Fermer le menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        
+        <!-- contenu sidebar -->
+        <div class="logo">
+            <i class="fa-solid fa-seedling"></i>
+            <h2>FloraDesk</h2>
+        </div>
+
+        <nav>
+            <p class="nav-title">MENU PRINCIPAL</p>
+            <a href="index.html" class="nav-link">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+            <a href="inventaire.html" class="nav-link">
+                <i class="fa-solid fa-leaf"></i> Inventaire
+            </a>
+            <a href="meteo.html" class="nav-link">
+                <i class="fa-solid fa-cloud-sun"></i> Météo
+            </a>
+            <a href="statistiques.html" class="nav-link active">
+                <i class="fa-solid fa-chart-pie"></i> Statistiques
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <i class="fa-solid fa-circle-user"></i>
+            <div>
+                <h4>Administrateur</h4>
+                <p>Gestionnaire</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div>
+                <h1>Statistiques</h1>
+                <p>Analysez les performances de votre inventaire.</p>
+            </div>
+        </header>
+
+        <section class="statistics-grid">
+
+            <article class="statistics-card">
+                <div class="statistics-icon green-icon">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <p>Total références</p>
+                <h2 id="totalReferences">0</h2>
+                <span>Plantes enregistrées</span>
+            </article>
+
+            <article class="statistics-card">
+                <div class="statistics-icon blue-icon">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </div>
+                <p>Quantité totale</p>
+                <h2 id="totalQuantity">0</h2>
+                <span>Unités en stock</span>
+            </article>
+
+            <article class="statistics-card">
+                <div class="statistics-icon orange-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <p>Valeur financière</p>
+                <h2 id="totalValue">0 DH</h2>
+                <span>Valeur du stock</span>
+            </article>
+
+            <article class="statistics-card">
+                <div class="statistics-icon red-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <p>Stocks critiques</p>
+                <h2 id="criticalStock">0</h2>
+                <span>À réapprovisionner</span>
+            </article>
+
+        </section>
+
+        <section class="statistics-content">
+
+            <article class="chart-container">
+                <div class="chart-heading">
+                    <div>
+                        <h2>Répartition par catégorie</h2>
+                        <p>Distribution des références</p>
+                    </div>
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+
+                <div id="categoryStatistics">
+
+                    <div class="category-item">
+                        <div class="category-info">
+                            <span>Ornementale</span>
+                            <strong>45%</strong>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress green-progress"
+                                style="width:45%"></div>
+                        </div>
+                    </div>
+
+                    <div class="category-item">
+                        <div class="category-info">
+                            <span>Aromatique</span>
+                            <strong>30%</strong>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress blue-progress"
+                                style="width:30%"></div>
+                        </div>
+                    </div>
+
+                    <div class="category-item">
+                        <div class="category-info">
+                            <span>Fruitier</span>
+                            <strong>25%</strong>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress orange-progress"
+                                style="width:25%"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </article>
+
+            <article class="chart-container">
+                <div class="chart-heading">
+                    <div>
+                        <h2>État du stock</h2>
+                        <p>Situation générale des plantes</p>
+                    </div>
+                    <i class="fa-solid fa-chart-column"></i>
+                </div>
+
+                <div class="stock-summary">
+                    <div class="stock-summary-item">
+                        <span class="stock-dot available-dot"></span>
+                        <p>Stock disponible</p>
+                        <strong id="availableStock">0</strong>
+                    </div>
+
+                    <div class="stock-summary-item">
+                        <span class="stock-dot critical-dot"></span>
+                        <p>Stock critique</p>
+                        <strong id="criticalCount">0</strong>
+                    </div>
+
+                    <div class="stock-summary-item">
+                        <span class="stock-dot out-dot"></span>
+                        <p>Rupture de stock</p>
+                        <strong id="outOfStock">0</strong>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+    </main>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
