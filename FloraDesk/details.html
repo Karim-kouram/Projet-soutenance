@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk - Détails</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/details.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Menu mobile -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <button class="close-sidebar" id="closeSidebar" aria-label="Fermer le menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        
+        <!-- contenu sidebar -->
+        <div class="logo">
+            <i class="fa-solid fa-seedling"></i>
+            <h2>FloraDesk</h2>
+        </div>
+
+        <nav>
+            <p class="nav-title">MENU PRINCIPAL</p>
+            <a href="index.html" class="nav-link">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+            <a href="inventaire.html" class="nav-link active">
+                <i class="fa-solid fa-leaf"></i> Inventaire
+            </a>
+            <a href="meteo.html" class="nav-link">
+                <i class="fa-solid fa-cloud-sun"></i> Météo
+            </a>
+            <a href="statistiques.html" class="nav-link">
+                <i class="fa-solid fa-chart-pie"></i> Statistiques
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <i class="fa-solid fa-circle-user"></i>
+            <div>
+                <h4>Administrateur</h4>
+                <p>Gestionnaire</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div>
+                <h1>Détails de la plante</h1>
+                <p>Consultez toutes les informations.</p>
+            </div>
+            <a href="inventaire.html" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i> Retour
+            </a>
+        </header>
+
+        <section class="details-wrapper">
+
+            <p id="loadingMessage">Chargement...</p>
+
+            <div class="plant-details" id="plantContent">
+
+                <div class="details-image-container">
+                    <img id="plantImage"
+                        class="plant-image"
+                        src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=800"
+                        alt="Plante">
+                </div>
+
+                <div class="details-content">
+
+                    <span id="plantCategory" class="category-badge">
+                        Ornementale
+                    </span>
+
+                    <h2 id="plantName">Nom de la plante</h2>
+
+                    <p id="plantDescription" class="details-description">
+                        Description de la plante.
+                    </p>
+
+                    <div class="details-info">
+
+                        <div class="detail-card">
+                            <i class="fa-solid fa-tag"></i>
+                            <p>Prix unitaire</p>
+                            <h3><span id="plantPrice">0</span> DH</h3>
+                        </div>
+
+                        <div class="detail-card">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                            <p>Quantité en stock</p>
+                            <h3 id="plantQuantity">0</h3>
+                        </div>
+
+                    </div>
+
+                    <div class="details-actions">
+                        <button class="edit-btn" id="editPlantBtn">
+                            <i class="fa-solid fa-pen"></i>
+                            Modifier
+                        </button>
+
+                        <a href="inventaire.html" class="return-btn">
+                            Retour à l'inventaire
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p id="errorMessage" class="details-error" role="alert"></p>
+
+        </section>
+
+    </main>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
