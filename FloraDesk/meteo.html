@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk - Météo</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/weather.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Menu mobile -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <button class="close-sidebar" id="closeSidebar" aria-label="Fermer le menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        
+        <!-- contenu sidebar -->
+        <div class="logo">
+            <i class="fa-solid fa-seedling"></i>
+            <h2>FloraDesk</h2>
+        </div>
+
+        <nav>
+            <p class="nav-title">MENU PRINCIPAL</p>
+            <a href="index.html" class="nav-link">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+            <a href="inventaire.html" class="nav-link">
+                <i class="fa-solid fa-leaf"></i> Inventaire
+            </a>
+            <a href="meteo.html" class="nav-link active">
+                <i class="fa-solid fa-cloud-sun"></i> Météo
+            </a>
+            <a href="statistiques.html" class="nav-link">
+                <i class="fa-solid fa-chart-pie"></i> Statistiques
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <i class="fa-solid fa-circle-user"></i>
+            <div>
+                <h4>Administrateur</h4>
+                <p>Gestionnaire</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div>
+                <h1>Météo</h1>
+                <p>Surveillez les conditions climatiques de votre pépinière.</p>
+            </div>
+        </header>
+
+        <section class="weather-wrapper">
+
+            <div class="weather-search">
+                <div class="weather-input">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <input type="search" id="cityInput"
+                        placeholder="Rechercher une ville...">
+                </div>
+
+                <button class="weather-search-btn" id="searchCity">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Rechercher
+                </button>
+            </div>
+
+            <div class="weather-main-card">
+
+                <div class="weather-top">
+                    <div>
+                        <span class="weather-label">MÉTÉO ACTUELLE</span>
+                        <h2 id="cityName">Safi, Maroc</h2>
+                        <p id="weatherDate">Conditions actuelles</p>
+                    </div>
+
+                    <i class="fa-solid fa-cloud-sun weather-main-icon"></i>
+                </div>
+
+                <div class="weather-temperature">
+                    <h1 id="temperature">--°C</h1>
+                    <p id="description">Chargement de la météo...</p>
+                </div>
+
+                <div class="weather-divider"></div>
+
+                <div class="weather-details">
+
+                    <div class="weather-detail">
+                        <i class="fa-solid fa-droplet"></i>
+                        <div>
+                            <p>Humidité</p>
+                            <h3 id="humidity">--%</h3>
+                        </div>
+                    </div>
+
+                    <div class="weather-detail">
+                        <i class="fa-solid fa-wind"></i>
+                        <div>
+                            <p>Vitesse du vent</p>
+                            <h3 id="wind">-- km/h</h3>
+                        </div>
+                    </div>
+
+                    <div class="weather-detail">
+                        <i class="fa-solid fa-temperature-half"></i>
+                        <div>
+                            <p>Ressenti</p>
+                            <h3 id="feelsLike">--°C</h3>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="weather-advice">
+                <div class="advice-icon">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <div>
+                    <h3>Conseil pour vos plantes</h3>
+                    <p id="weatherAdvice">
+                        Les conseils d'arrosage seront affichés selon la météo.
+                    </p>
+                </div>
+            </div>
+
+            <p id="weatherError" class="weather-error" role="alert"></p>
+
+        </section>
+
+    </main>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
