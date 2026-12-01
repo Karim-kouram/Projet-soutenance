@@ -1,21 +1,20 @@
 
-console.log("FloraDesk application démarrée 🌱");
+import { getPlants } from "./api.js";
+import { displayPlants } from "./plants.js";
 
-const menuToggle = document.getElementById("menuToggle");
-const closeSidebar = document.getElementById("closeSidebar");
-const sidebar = document.getElementById("sidebar");
-const sidebarOverlay = document.getElementById("sidebarOverlay");
-
-function openSidebar() {
-    sidebar.classList.add("active");
-    sidebarOverlay.classList.add("active");
+const plantsTableBody = document.getElementById("plantsTableBody");
+const emptyMessage = document.getElementById("emptyMessage");
+async function main() {
+    try {
+        console.log("FloraDesk application démarrée 🌱");
+        const plants = await getPlants();
+        displayPlants(plants);
+    } catch (error) {
+        console.error(error);
+        plantsTableBody.innerHTML = "";
+        emptyMessage.textContent = "Impossible de charger les plantes.";
+        emptyMessage.style.display = "block";
+    }
 }
 
-function closeSidebarMenu() {
-    sidebar.classList.remove("active");
-    sidebarOverlay.classList.remove("active");
-}
-
-menuToggle.addEventListener("click", openSidebar);
-closeSidebar.addEventListener("click", closeSidebarMenu);
-sidebarOverlay.addEventListener("click", closeSidebarMenu);
+await main();
