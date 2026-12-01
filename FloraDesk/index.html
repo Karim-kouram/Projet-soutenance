@@ -15,8 +15,22 @@
 
     <div class="app">
 
+        <!-- Menu mobile -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
         <!-- Sidebar -->
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebar">
+
+            <button class="close-sidebar" id="closeSidebar" aria-label="Fermer le menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        
+        <!-- contenu sidebar -->
             <div class="logo">
                 <i class="fa-solid fa-seedling"></i>
                 <h2>FloraDesk</h2>
@@ -25,22 +39,22 @@
             <nav>
                 <p class="nav-title">MENU PRINCIPAL</p>
 
-                <a href="#" class="nav-link active">
+                <a href="index.html" class="nav-link active">
                     <i class="fa-solid fa-house"></i>
                     Dashboard
                 </a>
 
-                <a href="#inventory" class="nav-link">
+                <a href="inventaire.html" class="nav-link">
                     <i class="fa-solid fa-leaf"></i>
                     Inventaire
                 </a>
 
-                <a href="#weather" class="nav-link">
+                <a href="meteo.html" class="nav-link">
                     <i class="fa-solid fa-cloud-sun"></i>
                     Météo
                 </a>
 
-                <a href="#" class="nav-link">
+                <a href="statistiques.html" class="nav-link">
                     <i class="fa-solid fa-chart-line"></i>
                     Statistiques
                 </a>
@@ -153,8 +167,10 @@
                     </div>
 
                     <button class="btn-primary" id="addPlantBtn">
-                        <i class="fa-solid fa-plus"></i>
-                        Ajouter une plante
+                        <a href="ajouter.html" class="btn-primary">
+                            <i class="fa-solid fa-plus"></i>
+                            Ajouter une plante
+                        </a>
                     </button>
                 </div>
 
@@ -217,5 +233,7 @@
     </div>
 
     <script type="module" src="./js/main.js"></script>
+    <script type="module" src="./js/api.js"></script>
+    <script type="module" src="./js/ui.js"></script>
 </body>
 </html>
