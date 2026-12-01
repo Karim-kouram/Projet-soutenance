@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk - Inventaire</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/inventory.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Menu mobile -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <button class="close-sidebar" id="closeSidebar" aria-label="Fermer le menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        
+        <!-- contenu sidebar -->
+        <div class="logo">
+            <i class="fa-solid fa-seedling"></i>
+            <h2>FloraDesk</h2>
+        </div>
+
+        <nav>
+            <p class="nav-title">MENU PRINCIPAL</p>
+            <a href="index.html" class="nav-link">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+            <a href="inventaire.html" class="nav-link active">
+                <i class="fa-solid fa-leaf"></i> Inventaire
+            </a>
+            <a href="meteo.html" class="nav-link">
+                <i class="fa-solid fa-cloud-sun"></i> Météo
+            </a>
+            <a href="statistiques.html" class="nav-link">
+                <i class="fa-solid fa-chart-pie"></i> Statistiques
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <i class="fa-solid fa-circle-user"></i>
+            <div>
+                <h4>Administrateur</h4>
+                <p>Gestionnaire</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div>
+                <h1>Inventaire des plantes</h1>
+                <p>Consultez et gérez toutes vos plantes.</p>
+            </div>
+
+            <a href="ajouter.html" class="btn-primary">
+                <i class="fa-solid fa-plus"></i>
+                Ajouter une plante
+            </a>
+        </header>
+
+        <section class="inventory-wrapper">
+
+            <div class="inventory-top">
+                <div>
+                    <h2>Liste des plantes</h2>
+                    <p>Gérez votre stock quotidien.</p>
+                </div>
+            </div>
+
+            <div class="inventory-filters">
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="searchInput"
+                        placeholder="Rechercher une plante...">
+                </div>
+
+                <select id="categoryFilter">
+                    <option value="">Toutes les catégories</option>
+                    <option value="Ornementale">Ornementale</option>
+                    <option value="Aromatique">Aromatique</option>
+                    <option value="Fruitier">Fruitier</option>
+                </select>
+
+                <select id="sortSelect">
+                    <option value="">Trier par</option>
+                    <option value="name-asc">Nom A → Z</option>
+                    <option value="name-desc">Nom Z → A</option>
+                    <option value="price-asc">Prix croissant</option>
+                    <option value="price-desc">Prix décroissant</option>
+                </select>
+
+            </div>
+
+            <div class="inventory-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Plante</th>
+                            <th>Catégorie</th>
+                            <th>Prix</th>
+                            <th>Quantité</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="plantsTableBody"></tbody>
+                </table>
+
+                <p id="emptyMessage" class="empty-message">
+                    Aucune plante disponible.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
