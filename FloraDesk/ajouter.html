@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk - Ajouter une plante</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/form.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Menu mobile -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <button class="close-sidebar" id="closeSidebar" aria-label="Fermer le menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        
+        <!-- contenu sidebar -->
+        <div class="logo">
+            <i class="fa-solid fa-seedling"></i>
+            <h2>FloraDesk</h2>
+        </div>
+
+        <nav>
+            <p class="nav-title">MENU PRINCIPAL</p>
+            <a href="index.html" class="nav-link">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </a>
+            <a href="inventaire.html" class="nav-link active">
+                <i class="fa-solid fa-leaf"></i> Inventaire
+            </a>
+            <a href="meteo.html" class="nav-link">
+                <i class="fa-solid fa-cloud-sun"></i> Météo
+            </a>
+            <a href="statistiques.html" class="nav-link">
+                <i class="fa-solid fa-chart-pie"></i> Statistiques
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <i class="fa-solid fa-circle-user"></i>
+            <div>
+                <h4>Administrateur</h4>
+                <p>Gestionnaire</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+            <div>
+                <h1>Ajouter une plante</h1>
+                <p>Enregistrez une nouvelle plante dans votre inventaire.</p>
+            </div>
+            <a href="inventaire.html" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i> Retour
+            </a>
+        </header>
+
+        <section class="form-wrapper">
+
+            <div class="form-heading">
+                <div class="form-heading-icon">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <div>
+                    <h2>Informations de la plante</h2>
+                    <p>Remplissez les informations ci-dessous.</p>
+                </div>
+            </div>
+
+            <form id="plantForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="name">Nom de la plante *</label>
+                        <input type="text" id="name"
+                            placeholder="Ex : Rose rouge" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Catégorie *</label>
+                        <select id="category" required>
+                            <option value="">Choisir une catégorie</option>
+                            <option value="Ornementale">Ornementale</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Fruitier">Fruitier</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Prix unitaire (DH) *</label>
+                        <input type="number" id="price"
+                            min="0" step="0.01"
+                            placeholder="Ex : 50" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Quantité en stock *</label>
+                        <input type="number" id="quantity"
+                            min="0" step="1"
+                            placeholder="Ex : 100" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="image">URL de l'image</label>
+                        <input type="url" id="image"
+                            placeholder="https://example.com/plant.jpg">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="description">Description</label>
+                        <textarea id="description"
+                            placeholder="Décrivez votre plante..."></textarea>
+                    </div>
+
+                </div>
+
+                <div id="formMessage" role="alert"></div>
+
+                <div class="form-actions">
+                    <a href="inventaire.html" class="btn-cancel">
+                        Annuler
+                    </a>
+                    <button type="submit" class="btn-submit">
+                        <i class="fa-solid fa-check"></i>
+                        Enregistrer la plante
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
