@@ -1,0 +1,150 @@
+
+/* details.css */
+
+.details-wrapper {
+    background: #fff;
+    border: 1px solid #e8eee9;
+    border-radius: 14px;
+    padding: 30px;
+}
+
+.plant-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 35px;
+}
+
+.details-image-container {
+    width: 100%;
+    height: 390px;
+    background: #f0f5f1;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.plant-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.details-content {
+    min-width: 0;
+}
+
+.category-badge {
+    display: inline-block;
+    padding: 7px 13px;
+    background: #e6f5eb;
+    color: #228b5a;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.details-content h2 {
+    font-size: 29px;
+    margin: 18px 0 12px;
+    color: #24352b;
+}
+
+.details-description {
+    color: #849188;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.details-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.detail-card {
+    padding: 18px;
+    border-radius: 10px;
+    background: #f6f9f6;
+}
+
+.detail-card i {
+    font-size: 19px;
+    color: #228b5a;
+    margin-bottom: 13px;
+}
+
+.detail-card p {
+    color: #849188;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.detail-card h3 {
+    font-size: 20px;
+    color: #24352b;
+}
+
+.details-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.edit-btn,
+.return-btn {
+    padding: 12px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+}
+
+.edit-btn {
+    background: #228b5a;
+    color: #fff;
+    cursor: pointer;
+}
+
+.return-btn {
+    background: #edf3ee;
+    color: #43564a;
+}
+
+.details-error {
+    color: #dc4545;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+@media (max-width: 850px) {
+    .plant-details {
+        grid-template-columns: 1fr;
+    }
+
+    .details-image-container {
+        height: 300px;
+    }
+}
+
+@media (max-width: 500px) {
+    .details-wrapper {
+        padding: 15px;
+    }
+
+    .details-info {
+        grid-template-columns: 1fr;
+    }
+
+    .details-actions {
+        flex-direction: column;
+    }
+
+    .edit-btn,
+    .return-btn {
+        width: 100%;
+        text-align: center;
+    }
+}

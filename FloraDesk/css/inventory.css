@@ -1,0 +1,152 @@
+
+/* inventory.css */
+
+.inventory-wrapper {
+    background: #fff;
+    padding: 25px;
+    border: 1px solid #e8eee9;
+    border-radius: 14px;
+}
+
+.inventory-top {
+    margin-bottom: 25px;
+}
+
+.inventory-top h2 {
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.inventory-top p {
+    color: #849188;
+    font-size: 13px;
+}
+
+.inventory-filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.inventory-filters input,
+.inventory-filters select {
+    height: 45px;
+    padding: 0 13px;
+    border: 1px solid #e2e9e3;
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    font-family: inherit;
+}
+
+.inventory-filters select {
+    min-width: 170px;
+}
+
+.search-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    border: 1px solid #e2e9e3;
+    border-radius: 8px;
+}
+
+.search-box i {
+    color: #849188;
+}
+
+.search-box input {
+    flex: 1;
+    width: 100%;
+    border: none;
+}
+
+.inventory-filters input:focus,
+.inventory-filters select:focus,
+.search-box:focus-within {
+    border-color: #228b5a;
+}
+
+.inventory-table {
+    overflow-x: auto;
+}
+
+.inventory-table table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+}
+
+.inventory-table th {
+    background: #f5f8f5;
+    color: #718077;
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.inventory-table td,
+.inventory-table th {
+    padding: 17px 12px;
+    border-bottom: 1px solid #edf1ed;
+}
+
+.inventory-table td {
+    font-size: 13px;
+}
+
+.inventory-table tbody tr:hover {
+    background: #f8fbf8;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 25px;
+    color: #849188;
+}
+
+.status {
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status.available {
+    background: #e6f6ec;
+    color: #228b5a;
+}
+
+.status.critical {
+    background: #fff0e0;
+    color: #d98226;
+}
+
+.status.out {
+    background: #fde8e8;
+    color: #dc4545;
+}
+
+@media (max-width: 800px) {
+    .inventory-filters {
+        flex-direction: column;
+    }
+
+    .inventory-filters select {
+        width: 100%;
+    }
+
+    .inventory-wrapper {
+        padding: 15px;
+    }
+    .header {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+.btn-primary {
+    text-decoration: none;
+}
