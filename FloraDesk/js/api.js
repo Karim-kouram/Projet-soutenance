@@ -139,7 +139,7 @@ export async function ajouterPlante(data) {
 export async function modifierPlante(id, data) {
     return await request(
         "PUT",
-        `/plants/${id}`,
+        `/plants/${encodeURIComponent(id)}`,
         data
     );
 }
@@ -147,3 +147,98 @@ export async function modifierPlante(id, data) {
 export async function supprimerPlante(id) {
     return await request("DELETE", `/plants/${encodeURIComponent(id)}`);
 }
+
+
+
+
+
+
+const GEO_URL = "https://geocoding-api.open-meteo.com/v1/search";
+const WEATHER_URL = "https://api.open-meteo.com/v1/forecast";
+
+// Rechercher une ville
+export async function searchCity(city) {
+    const url = new URL(GEO_URL);
+
+    url.searchParams.set("name", city);
+    url.searchParams.set("count", "1");
+    url.searchParams.set("language", "fr");
+    url.searchParams.set("format", "json");
+    url.searchParams.set("countryCode", "MA");
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error("Erreur lors de la recherche de la ville.");
+    }
+
+    const data = await response.json();
+
+    if (!data.results || data.results.length === 0) {
+        throw new Error("Ville introuvable. Vérifiez le nom saisi.");
+    }
+
+    return data.results[0];
+}
+
+// Récupérer la météo par coordonnées
+export async function getWeather(latitude, longitude) {
+    const url = new URL(WEATHER_URL);
+
+    url.searchParams.set(
+        "latitude",
+        latitude
+    );
+
+    url.searchParams.set(
+        "longitude",
+        longitude
+    );
+
+    url.searchParams.set(
+        "current",
+        "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,is_day,cloud_cover"
+    );
+
+    url.searchParams.set("timezone", "auto");
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error("Impossible de récupérer les données météo.");
+    }
+
+    return await response.json();
+}
+
+export const filterPlants = async (
+    search = "",
+    category = "",
+    sortBy = "",
+    order = "asc"
+) => {
+    const params = new URLSearchParams();
+
+    if (search.trim() !== "") {
+        params.set("name_like", search.trim());
+    }
+
+    if (category !== "") {
+        params.set("category", category);
+    }
+
+    if (sortBy !== "") {
+        params.set("_sort", sortBy);
+        params.set("_order", order);
+    }
+
+    const response = await fetch(
+        `http://localhost:3000/plants?${params.toString()}`
+    );
+
+    if (!response.ok) {
+        throw new Error("Erreur lors du chargement des plantes");
+    }
+
+    return await response.json();
+};
