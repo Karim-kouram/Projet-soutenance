@@ -1,14 +1,16 @@
 
-/* form.css */
-
+/* ===== FORM WRAPPER ===== */
 .form-wrapper {
     max-width: 950px;
+    width: 100%;
     background: #fff;
     border: 1px solid #e8eee9;
     border-radius: 14px;
     padding: 30px;
+    box-sizing: border-box;
 }
 
+/* ===== FORM HEADING ===== */
 .form-heading {
     display: flex;
     align-items: center;
@@ -21,6 +23,7 @@
 .form-heading-icon {
     width: 50px;
     height: 50px;
+    flex-shrink: 0;
     background: #e6f5eb;
     color: #228b5a;
     display: grid;
@@ -31,6 +34,7 @@
 
 .form-heading h2 {
     font-size: 18px;
+    color: #24352b;
     margin-bottom: 7px;
 }
 
@@ -39,18 +43,21 @@
     color: #849188;
 }
 
+/* ===== FORM ===== */
 #plantForm {
     display: flex;
     flex-direction: column;
     gap: 25px;
 }
 
+/* ===== GRID ===== */
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
 }
 
+/* ===== FORM GROUP ===== */
 .form-group {
     display: flex;
     flex-direction: column;
@@ -64,6 +71,7 @@
     color: #35483b;
 }
 
+/* ===== INPUTS ===== */
 .form-group input,
 .form-group select,
 .form-group textarea {
@@ -76,6 +84,8 @@
     font-size: 13px;
     background: #fff;
     color: #24352b;
+    box-sizing: border-box;
+    transition: all 0.25s ease;
 }
 
 .form-group input,
@@ -88,6 +98,13 @@
     resize: vertical;
 }
 
+/* ===== PLACEHOLDER ===== */
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #a5afa7;
+}
+
+/* ===== FOCUS ===== */
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
@@ -95,15 +112,38 @@
     box-shadow: 0 0 0 3px #228b5a15;
 }
 
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-    color: #a5afa7;
+/* ===== SELECT ===== */
+.form-group select {
+    cursor: pointer;
 }
 
+/* ===== FULL WIDTH ===== */
 .full-width {
     grid-column: 1 / -1;
 }
 
+/* ===== FORM MESSAGE ===== */
+#formMessage {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 0;
+}
+
+#formMessage.error {
+    color: #dc2626;
+    background: #fef2f2;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+#formMessage.success {
+    color: #15803d;
+    background: #f0fdf4;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+/* ===== FORM ACTIONS ===== */
 .form-actions {
     display: flex;
     justify-content: flex-end;
@@ -113,8 +153,13 @@
     border-top: 1px solid #edf1ed;
 }
 
+/* ===== BUTTONS ===== */
 .btn-cancel,
 .btn-submit {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
     padding: 13px 20px;
     border-radius: 8px;
     text-decoration: none;
@@ -122,13 +167,21 @@
     font-weight: 600;
     border: none;
     cursor: pointer;
+    transition: all 0.25s ease;
 }
 
+/* CANCEL */
 .btn-cancel {
     background: #f0f4f1;
     color: #43564a;
 }
 
+.btn-cancel:hover {
+    background: #e2eae4;
+    color: #24352b;
+}
+
+/* SUBMIT */
 .btn-submit {
     background: #228b5a;
     color: #fff;
@@ -136,12 +189,22 @@
 
 .btn-submit:hover {
     background: #176b43;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px #228b5a25;
 }
 
-#formMessage {
-    font-size: 13px;
+.btn-submit:active {
+    transform: translateY(0);
 }
 
+.btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ===== RESPONSIVE ===== */
 @media (max-width: 650px) {
     .form-wrapper {
         padding: 18px;
@@ -149,6 +212,7 @@
 
     .form-grid {
         grid-template-columns: 1fr;
+        gap: 18px;
     }
 
     .full-width {
@@ -157,6 +221,7 @@
 
     .form-actions {
         flex-direction: column-reverse;
+        align-items: stretch;
     }
 
     .btn-cancel,
@@ -164,4 +229,17 @@
         width: 100%;
         text-align: center;
     }
+}
+
+.btn-submit:disabled {
+    background: #a5b5aa;
+    color: #e5e7eb;
+    cursor: not-allowed;
+    opacity: 0.7;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-submit:disabled:hover {
+    background: #a5b5aa;
 }

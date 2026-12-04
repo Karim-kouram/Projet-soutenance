@@ -1,11 +1,13 @@
 
-/* inventory.css */
+/* =====================================
+   INVENTORY WRAPPER
+===================================== */
 
 .inventory-wrapper {
     background: #fff;
     padding: 25px;
     border: 1px solid #e8eee9;
-    border-radius: 14px;
+    border-radius: 16px;
 }
 
 .inventory-top {
@@ -13,7 +15,8 @@
 }
 
 .inventory-top h2 {
-    font-size: 19px;
+    font-size: 20px;
+    color: #263b2c;
     margin-bottom: 7px;
 }
 
@@ -21,6 +24,10 @@
     color: #849188;
     font-size: 13px;
 }
+
+/* =====================================
+   FILTERS
+===================================== */
 
 .inventory-filters {
     display: flex;
@@ -33,14 +40,17 @@
     height: 45px;
     padding: 0 13px;
     border: 1px solid #e2e9e3;
-    border-radius: 8px;
+    border-radius: 9px;
     outline: none;
-    background: white;
+    background: #fff;
     font-family: inherit;
+    color: #34483a;
+    transition: 0.2s;
 }
 
 .inventory-filters select {
     min-width: 170px;
+    cursor: pointer;
 }
 
 .search-box {
@@ -50,7 +60,8 @@
     gap: 10px;
     padding: 0 12px;
     border: 1px solid #e2e9e3;
-    border-radius: 8px;
+    border-radius: 9px;
+    transition: 0.2s;
 }
 
 .search-box i {
@@ -61,75 +72,280 @@
     flex: 1;
     width: 100%;
     border: none;
+    outline: none;
 }
 
-.inventory-filters input:focus,
+.inventory-filters .search-box:focus,
 .inventory-filters select:focus,
 .search-box:focus-within {
     border-color: #228b5a;
+    box-shadow: 0 0 0 3px rgba(34, 139, 90, 0.08);
 }
 
-.inventory-table {
-    overflow-x: auto;
+/* =====================================
+   PLANTS GRID
+===================================== */
+
+.plants-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 22px;
 }
 
-.inventory-table table {
+/* =====================================
+   PLANT CARD
+===================================== */
+
+.plant-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #e8eee9;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+    transition: all 0.25s ease;
+}
+
+.plant-card:hover {
+    transform: translateY(-4px);
+    border-color: #c8dfce;
+    box-shadow: 0 10px 25px rgba(34, 75, 45, 0.08);
+}
+
+/* =====================================
+   PLANT IMAGE
+===================================== */
+
+.plant-image-wrapper {
+    position: relative;
     width: 100%;
-    min-width: 700px;
-    border-collapse: collapse;
+    height: 190px;
+    background: #f1f5f1;
+    overflow: hidden;
 }
 
-.inventory-table th {
-    background: #f5f8f5;
-    color: #718077;
-    text-align: left;
-    font-size: 12px;
-    text-transform: uppercase;
+.plant-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
 }
 
-.inventory-table td,
-.inventory-table th {
-    padding: 17px 12px;
-    border-bottom: 1px solid #edf1ed;
+.plant-card:hover .plant-image {
+    transform: scale(1.05);
 }
 
-.inventory-table td {
-    font-size: 13px;
-}
+/* Category */
 
-.inventory-table tbody tr:hover {
-    background: #f8fbf8;
-}
-
-.empty-message {
-    text-align: center;
-    padding: 25px;
-    color: #849188;
-}
-
-.status {
+.plant-category-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
     padding: 6px 11px;
-    border-radius: 20px;
-    font-size: 11px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.93);
+    color: #24613d;
+    font-size: 12px;
     font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
 }
 
-.status.available {
-    background: #e6f6ec;
+/* Critical Stock */
+
+.critical-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 30px;
+    background: #dc4545;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.critical-dot {
+    width: 7px;
+    height: 7px;
+    background: #fff;
+    border-radius: 50%;
+    animation: pulse 1.3s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+}
+
+/* =====================================
+   PLANT CONTENT
+===================================== */
+
+.plant-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px;
+}
+
+.plant-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #263b2c;
+    margin-bottom: 5px;
+    transition: color 0.2s;
+}
+
+.plant-card:hover .plant-name {
     color: #228b5a;
 }
 
-.status.critical {
-    background: #fff0e0;
-    color: #d98226;
+.plant-scientific-name {
+    margin-top: 4px;
+    font-size: 12px;
+    font-style: italic;
+    color: #849188;
 }
 
-.status.out {
-    background: #fde8e8;
+/* Exposure */
+
+.plant-exposure {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 14px;
+    font-size: 12px;
+    color: #65736a;
+}
+
+.plant-exposure i {
+    color: #e5a52c;
+    font-size: 15px;
+}
+
+.plant-exposure strong {
+    color: #34483a;
+}
+
+/* =====================================
+   PLANT FOOTER
+===================================== */
+
+.plant-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 15px;
+    border-top: 1px solid #edf1ed;
+}
+
+.plant-price {
+    display: block;
+    font-size: 19px;
+    font-weight: 700;
+    color: #263b2c;
+}
+
+.plant-price span {
+    font-size: 12px;
+    color: #228b5a;
+}
+
+.plant-stock {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #228b5a;
+}
+
+.plant-stock-dot {
+    width: 7px;
+    height: 7px;
+    background: #228b5a;
+    border-radius: 50%;
+}
+
+/* =====================================
+   ACTION BUTTONS
+===================================== */
+
+.plant-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+    visibility: visible;
+    opacity: 1;
+}
+
+.plant-action-btn {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    border-radius: 9px;
+    background: #f5f7f5;
+    color: #849188;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    visibility: visible;
+    opacity: 1;
+}
+
+.plant-action-btn:hover {
+    background: #edf7ef;
+    color: #228b5a;
+}
+
+.plant-action-btn.delete:hover {
+    background: #fdeaea;
     color: #dc4545;
 }
 
+/* =====================================
+   EMPTY MESSAGE
+===================================== */
+
+.empty-message {
+    text-align: center;
+    padding: 30px;
+    color: #849188;
+    font-size: 14px;
+}
+
+/* =====================================
+   HEADER BUTTON
+===================================== */
+
+.btn-primary {
+    text-decoration: none;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
 @media (max-width: 800px) {
+
     .inventory-filters {
         flex-direction: column;
     }
@@ -141,12 +357,25 @@
     .inventory-wrapper {
         padding: 15px;
     }
+
     .header {
         flex-direction: column;
+        align-items: flex-start;
         gap: 20px;
     }
 }
 
-.btn-primary {
-    text-decoration: none;
+@media (max-width: 480px) {
+
+    .plants-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .plant-image-wrapper {
+        height: 210px;
+    }
+
+    .plant-content {
+        padding: 16px;
+    }
 }
