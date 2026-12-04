@@ -39,12 +39,12 @@
             <nav>
                 <p class="nav-title">MENU PRINCIPAL</p>
 
-                <a href="index.html" class="nav-link active">
+                <a href="index.html" class="nav-link active" id="Dashboard">
                     <i class="fa-solid fa-house"></i>
                     Dashboard
                 </a>
 
-                <a href="inventaire.html" class="nav-link">
+                <a href="inventaire.html" class="nav-link" id="Inventaire">
                     <i class="fa-solid fa-leaf"></i>
                     Inventaire
                 </a>
@@ -80,9 +80,19 @@
                 </div>
 
                 <div class="header-actions">
-                    <button class="notification" aria-label="Notifications">
-                        <i class="fa-regular fa-bell"></i>
-                    </button>
+                    <div class="notification-wrapper">
+                        <button class="notification" id="notificationBtn"
+                                aria-label="Notifications" aria-expanded="false">
+                            <i class="fa-regular fa-bell"></i>
+                            <span class="notification-count" id="notificationCount">0</span>
+                        </button>
+
+                        <div class="notification-dropdown" id="notificationDropdown" hidden>
+                            <h3>Stock critique</h3>
+                            <div id="notificationList"></div>
+                        </div>
+                    </div>
+
                     <div class="avatar">A</div>
                 </div>
             </header>
@@ -167,10 +177,8 @@
                     </div>
 
                     <button class="btn-primary" id="addPlantBtn">
-                        <a href="ajouter.html" class="btn-primary">
                             <i class="fa-solid fa-plus"></i>
                             Ajouter une plante
-                        </a>
                     </button>
                 </div>
 
@@ -188,9 +196,11 @@
 
                     <select id="categoryFilter">
                         <option value="">Toutes les catégories</option>
-                        <option value="Ornementale">Ornementale</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
                         <option value="Aromatique">Aromatique</option>
-                        <option value="Fruitier">Fruitier</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
                     </select>
 
                     <select id="sortSelect">
@@ -230,10 +240,123 @@
             </section>
 
         </main>
+
+
+<!-- Bouton Ajouter
+<button class="btn-add" id="openModal">
+    <i class="fa-solid fa-plus"></i>
+    Ajouter une plante
+</button> -->
+
+<!-- Modal -->
+<div class="modal-overlay" id="plantModal">
+
+    <div class="modal-container">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Ajouter une plante</h2>
+                <p>Remplissez les informations de la plante.</p>
+            </div>
+
+            <button type="button" id="closeModal" class="close-modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="plantForm">
+
+            <input type="hidden" id="plantId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="name">Nom de la plante *</label>
+                    <input type="text" id="name" required
+                        placeholder="Ex : Rose">
+                </div>
+
+                <div class="form-group">
+                    <label for="scientificName">Nom scientifique *</label>
+                    <input type="text" id="scientificName" required
+                        placeholder="Ex : Rosa">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Catégorie *</label>
+                    <select id="category" name="category" required>
+                        <option value="">Sélectionner une catégorie</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="exposition">Exposition *</label>
+                    <select id="exposition" name="exposition" required>
+                        <option value="">Sélectionner une exposition</option>
+                        <option value="Plein soleil">Plein soleil</option>
+                        <option value="Mi-ombre">Mi-ombre</option>
+                        <option value="Ombre">Ombre</option>
+                        <option value="Lumière indirecte">Lumière indirecte</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="watering">Arrosage *</label>
+                    <select id="watering" name="watering" required>
+                        <option value="">Sélectionner la fréquence d'arrosage</option>
+                        <option value="Faible">Faible</option>
+                        <option value="Modéré">Modéré</option>
+                        <option value="Fréquent">Fréquent</option>
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Prix unitaire (DH) *</label>
+                    <input type="number" id="price" min="0"
+                        step="0.01" required placeholder="109.50">
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Quantité en stock *</label>
+                    <input type="number" id="quantity" min="0"
+                        step="1" required placeholder="5">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="image">URL de l'image *</label>
+                    <input type="url" id="image" required
+                        placeholder="https://example.com/plant.jpg">
+                </div>
+
+            </div>
+
+            <div id="formMessage"></div>
+
+            <div class="modal-actions">
+                <button type="button" id="cancelModal" class="btn-cancel">
+                    Annuler
+                </button>
+
+                <button type="submit" id="submitBtn" class="btn-submit" disabled>
+                    Enregistrer
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
     </div>
 
     <script type="module" src="./js/main.js"></script>
-    <script type="module" src="./js/api.js"></script>
     <script type="module" src="./js/ui.js"></script>
+    <script type="module" src="./js/dashboardWeather.js"></script>
 </body>
 </html>
