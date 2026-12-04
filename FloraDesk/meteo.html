@@ -71,11 +71,33 @@
         <section class="weather-wrapper">
 
             <div class="weather-search">
+                
                 <div class="weather-input">
                     <i class="fa-solid fa-location-dot"></i>
-                    <input type="search" id="cityInput"
-                        placeholder="Rechercher une ville...">
+
+                    <input
+                        type="search"
+                        id="cityInput"
+                        list="moroccanCities"
+                        placeholder="Rechercher une ville..."
+                    />
+
+                    <datalist id="moroccanCities">
+                        <option value="Safi">
+                        <option value="Rabat">
+                        <option value="Youssoufia">
+                        <option value="Nador">
+                        <option value="Casablanca">
+                        <option value="Agadir">
+                        <option value="Marrakech">
+                        <option value="Meknès">
+                        <option value="Tanger">
+                        <option value="Fès">
+                        <option value="Oujda">
+                        <option value="El Jadida">
+                    </datalist>
                 </div>
+
 
                 <button class="weather-search-btn" id="searchCity">
                     <i class="fa-solid fa-magnifying-glass"></i>
@@ -103,6 +125,15 @@
                 <div class="weather-divider"></div>
 
                 <div class="weather-details">
+
+                    <div class="weather-detail">
+                        <i class="fa-solid fa-cloud-rain"></i>
+
+                        <div>
+                            <p>Précipitations</p>
+                            <h3 id="precipitation">-- mm</h3>
+                        </div>
+                    </div>
 
                     <div class="weather-detail">
                         <i class="fa-solid fa-droplet"></i>
@@ -149,7 +180,9 @@
 
     </main>
 </div>
+
 <script type="module" src="./js/main.js"></script>
-<script type="module" src="./js/ui.js"></script>
+<script type="module" src="./js/api.js"></script>
+<script type="module" src="./js/weather.js"></script>
 </body>
 </html>
