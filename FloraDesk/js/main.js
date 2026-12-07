@@ -4,10 +4,10 @@ import { displayPlants } from "./methods.js";
 import { checkFormValidity } from "./form.js";
 import { renderPlants } from "./methods.js";
 import { updateDashboardStats } from "./methods.js";
-import { filterPlants } from "./api.js";
 import { renderStatistics } from "./statistics.js";
 import { displayNotifications } from "./methods.js";
-
+import { applyFilters } from "./methods.js";
+import { state } from "./methods.js";
 
 async function main() {
     const plantsTableBody = document.getElementById("plantsTableBody");
@@ -23,6 +23,7 @@ async function main() {
             displayNotifications(plants);
             updateDashboardStats(plants);
             displayPlants(plants);
+            applyFilters();
             
         }
 
@@ -163,62 +164,28 @@ const searchInput = document.querySelector("#searchInput");
 const categorySelect = document.querySelector("#categoryFilter");
 const sortSelect = document.querySelector("#sortSelect");
 
-// État des filtres
-const state = {
-    search: "",
-    category: "",
-    sortBy: ""
-};
 
-// Appliquer les filtres
-const applyFilters = async () => {
-    try {
-        let sortBy = "";
-        let order = "asc";
 
-        if (state.sortBy) {
-            [sortBy, order] = state.sortBy.split("-");
-        }
 
-        const plants = await filterPlants(
-            state.search,
-            state.category,
-            sortBy,
-            order
-        );
-        const currentPage = window.location.pathname;
-
-        if (currentPage.includes("index.html")) {
-            displayPlants(plants);
-            
-        }
-
-        else if (currentPage.includes("inventaire.html")) {
-            renderPlants(plants);
-        }
-        // displayPlants(plants);
-
-    } catch (error) {
-        console.error(error);
-        displayPlants(error.message);
-    }
-};
 
 // Recherche
 searchInput.addEventListener("input", (e) => {
-    state.search = e.target.value.trim();
+    state.search = e.target.value;
+    state.page = 1;
     applyFilters();
 });
 
-// Filtrage par catégorie
+// Catégorie
 categorySelect.addEventListener("change", (e) => {
     state.category = e.target.value;
+    state.page = 1;
     applyFilters();
 });
 
 // Tri
 sortSelect.addEventListener("change", (e) => {
     state.sortBy = e.target.value;
+    state.page = 1;
     applyFilters();
 });
 
