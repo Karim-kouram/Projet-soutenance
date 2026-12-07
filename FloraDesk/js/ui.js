@@ -153,6 +153,7 @@ plantForm.addEventListener("submit", async function (e) {
         return;
     }
     const data = getData();
+    
 
     try {
 
@@ -161,16 +162,18 @@ plantForm.addEventListener("submit", async function (e) {
         // MODE MODIFICATION
 
         if (editingCreatureId !== null) {
-            console.log(editingCreatureId)
+            const formMessage = document.getElementById("formMessage");
             // PUT /plants/:id
             result = await modifierPlante(
                 editingCreatureId,
                 data
             );
 
-            console.log(
-                "Créature modifiée avec succès !"
-            );
+            
+            formMessage.textContent =
+                    "Créature modifiée avec succès !"
+
+            formMessage.style.color = "green";
 
         }
 
@@ -178,19 +181,40 @@ plantForm.addEventListener("submit", async function (e) {
 
         else {
 
-            // POST /plants
+            // Vérifier si la plante existe déjà
+            const plants = await getPlants();
+
+            const existingPlant = plants.find(plant =>
+                plant.name.trim().toLowerCase() ===
+                data.name.trim().toLowerCase()
+            );
+
+            if (existingPlant) {
+                const formMessage = document.getElementById("formMessage");
+
+                formMessage.textContent =
+                    "Erreur : cette plante existe déjà dans votre inventaire.";
+
+                formMessage.style.color = "red";
+
+                return;
+            }
+
+            // Ajouter la plante
             result = await ajouterPlante(data);
 
-            console.log("Formulaire valide !");
+            const formMessage = document.getElementById("formMessage");
 
-            // Ajouter la plante dans JSON Server
+            formMessage.textContent ="Plante ajoutée avec succès !";
+            formMessage.style.color = "green";
+
         }
 
         // METTRE À JOUR LES DONNÉES
 
-        const plants = await getPlants();
+        const updatedPlants  = await getPlants();
 
-        displayPlants(plants);
+        displayPlants(updatedPlants );
 
         // RÉINITIALISER LE FORMULAIRE
 
