@@ -118,7 +118,7 @@ export async function FiltrerApi(search, type, sort) {
 export async function getPlanteById(id) {
     return await request(
         "GET",
-        `/plants/${encodeURIComponent(id)}`
+        `/plants/${id}`
     );
 }
 
@@ -139,13 +139,13 @@ export async function ajouterPlante(data) {
 export async function modifierPlante(id, data) {
     return await request(
         "PUT",
-        `/plants/${encodeURIComponent(id)}`,
+        `/plants/${id}`,
         data
     );
 }
 
 export async function supprimerPlante(id) {
-    return await request("DELETE", `/plants/${encodeURIComponent(id)}`);
+    return await request("DELETE", `/plants/${id}`);
 }
 
 
@@ -215,30 +215,45 @@ export const filterPlants = async (
     search = "",
     category = "",
     sortBy = "",
-    order = "asc"
+    order = "asc",
+    page = 1,
+    limit = 12
 ) => {
+
     const params = new URLSearchParams();
 
-    if (search.trim() !== "") {
+    // Recherche
+    if (search.trim()) {
         params.set("name_like", search.trim());
     }
 
-    if (category !== "") {
+    // Catégorie
+    if (category) {
         params.set("category", category);
     }
 
-    if (sortBy !== "") {
+    // Tri
+    if (sortBy) {
         params.set("_sort", sortBy);
         params.set("_order", order);
     }
 
+    // Pagination
+    params.set("_page", page);
+    params.set("_limit", limit);
+
     const response = await fetch(
-        `http://localhost:3000/plants?${params.toString()}`
+        `http://localhost:3000/plants?${params}`
     );
 
     if (!response.ok) {
         throw new Error("Erreur lors du chargement des plantes");
     }
 
-    return await response.json();
+    const plants = await response.json();
+
+    return {
+        plants,
+        total: Number(response.headers.get("X-Total-Count")) || 0
+    };
 };
