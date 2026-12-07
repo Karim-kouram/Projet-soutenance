@@ -264,3 +264,107 @@ export function displayNotifications(plants) {
         notificationList.appendChild(item);
     });
 }
+
+import { filterPlants } from "./api.js";
+
+
+// État des filtres
+export const state = {
+    search: "",
+    category: "",
+    sortBy: "",
+    page: 1,
+    limit: 12,
+    totalPages: 1
+};
+
+// Appliquer les filtres
+export const applyFilters = async () => {
+    try {
+        let sortBy = "";
+        let order = "asc";
+
+        if (state.sortBy) {
+            [sortBy, order] = state.sortBy.split("-");
+        }
+
+        const result = await filterPlants(
+            state.search,
+            state.category,
+            sortBy,
+            order,
+            state.page,
+            state.limit
+        );
+
+        // Récupérer les plantes
+        displayPlants(result.plants);
+
+        // Calculer le nombre de pages
+        state.totalPages = Math.ceil(
+            result.total / state.limit
+        );
+
+        // Afficher pagination
+        displayPagination();
+
+    } catch (error) {
+        console.error(error);
+        // showPlantsError(error.message);
+    }
+};
+
+const displayPagination = () => {
+    const pagination = document.querySelector("#pagination");
+
+    pagination.innerHTML = "";
+
+    if (state.totalPages <= 1) {
+        return;
+    }
+
+    // Bouton précédent
+    const prevButton = document.createElement("button");
+
+    prevButton.textContent = "Précédent";
+    prevButton.disabled = state.page === 1;
+
+    prevButton.addEventListener("click", () => {
+        state.page--;
+        applyFilters();
+    });
+
+    pagination.appendChild(prevButton);
+
+    // Numéros des pages
+    for (let i = 1; i <= state.totalPages; i++) {
+
+        const button = document.createElement("button");
+
+        button.textContent = i;
+
+        if (i === state.page) {
+            button.classList.add("active");
+        }
+
+        button.addEventListener("click", () => {
+            state.page = i;
+            applyFilters();
+        });
+
+        pagination.appendChild(button);
+    }
+
+    // Bouton suivant
+    const nextButton = document.createElement("button");
+
+    nextButton.textContent = "Suivant";
+    nextButton.disabled = state.page === state.totalPages;
+
+    nextButton.addEventListener("click", () => {
+        state.page++;
+        applyFilters();
+    });
+
+    pagination.appendChild(nextButton);
+};
